@@ -10,7 +10,7 @@ SetDatablockOptimize on
 !include "size.nsh"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\BianjingGuild"
 !define PRODUCT "汴京行会"
-!define AUTHOR "zixiao_yang"
+!define AUTHOR "Qingxuan"
 !define VERSION "1.0"
 Name "${PRODUCT}"
 Caption "汴京行会  /  安装"
@@ -18,13 +18,13 @@ UninstallCaption "汴京行会  /  卸载"
 OutFile "汴京行会_1.0_Windows_x64_安装包.exe"
 InstallDir "$LOCALAPPDATA\Programs\BianjingGuild"
 InstallDirRegKey HKCU "${UNKEY}" "InstallLocation"
-BrandingText "汴京行会   ·   作者  zixiao_yang"
+BrandingText "汴京行会   ·   作者  Qingxuan"
 VIProductVersion "1.0.0.0"
 VIAddVersionKey /LANG=2052 "ProductName" "汴京行会"
 VIAddVersionKey /LANG=2052 "FileDescription" "汴京行会 · Windows 64 位安装程序"
 VIAddVersionKey /LANG=2052 "CompanyName" "${AUTHOR}"
 VIAddVersionKey /LANG=2052 "Author" "${AUTHOR}"
-VIAddVersionKey /LANG=2052 "LegalCopyright" "© 2026  zixiao_yang"
+VIAddVersionKey /LANG=2052 "LegalCopyright" "© 2026  Qingxuan"
 VIAddVersionKey /LANG=2052 "ProductVersion" "1.0.0.0"
 VIAddVersionKey /LANG=2052 "FileVersion" "1.0.0.0"
 !define MUI_ICON "guild.ico"
@@ -37,7 +37,7 @@ VIAddVersionKey /LANG=2052 "FileVersion" "1.0.0.0"
 !define MUI_BGCOLOR "FFFCF5"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "欢迎来到汴京"
-!define MUI_WELCOMEPAGE_TEXT "《汴京行会》是一款供 2 至 4 人同屏或局域网联机的三维经营桌游。$\r$\n$\r$\n从柳陌田庄到虹桥市集，合力交货，再到宣德楼前一争高下。$\r$\n$\r$\n版本  1.0    /    Windows 64 位$\r$\n作者  zixiao_yang$\r$\n$\r$\n本程序仅为当前用户安装游戏。"
+!define MUI_WELCOMEPAGE_TEXT "《汴京行会》是一款供 2 至 4 人同屏或局域网联机的三维经营桌游。$\r$\n$\r$\n从柳陌田庄到虹桥市集，合力交货，再到宣德楼前一争高下。$\r$\n$\r$\n版本  1.0    /    Windows 64 位$\r$\n作者  Qingxuan$\r$\n$\r$\n本程序仅为当前用户安装游戏。"
 !insertmacro MUI_PAGE_WELCOME
 !define MUI_DIRECTORYPAGE_TEXT_TOP "请选择一个新的或空的文件夹来安装《汴京行会》。游戏将添加到开始菜单，存档和设置会保留在当前用户账户中。"
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE VerifyLocation
@@ -98,7 +98,7 @@ FunctionEnd
 Function AddDesktopShortcut
   SetOutPath "$INSTDIR"
   IfFileExists "$DESKTOP\汴京行会.lnk" done
-  CreateShortCut "$DESKTOP\汴京行会.lnk" "$INSTDIR\Guild.exe" "" "$INSTDIR\guild.ico" 0 SW_SHOWNORMAL "" "汴京行会  ·  zixiao_yang"
+  CreateShortCut "$DESKTOP\汴京行会.lnk" "$INSTDIR\Guild.exe" "" "$INSTDIR\guild.ico" 0 SW_SHOWNORMAL "" "汴京行会  ·  Qingxuan"
   WriteRegDWORD HKCU "${UNKEY}" "DesktopLink" 1
 done:
 FunctionEnd
@@ -121,7 +121,7 @@ Section "汴京行会" Main
   WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
   WriteRegDWORD HKCU "${UNKEY}" "EstimatedSize" ${DISKSIZE}
   IfFileExists "$SMPROGRAMS\汴京行会.lnk" skipLink
-  CreateShortCut "$SMPROGRAMS\汴京行会.lnk" "$INSTDIR\Guild.exe" "" "$INSTDIR\guild.ico" 0 SW_SHOWNORMAL "" "汴京行会  ·  zixiao_yang"
+  CreateShortCut "$SMPROGRAMS\汴京行会.lnk" "$INSTDIR\Guild.exe" "" "$INSTDIR\guild.ico" 0 SW_SHOWNORMAL "" "汴京行会  ·  Qingxuan"
   WriteRegDWORD HKCU "${UNKEY}" "MenuLink" 1
 skipLink:
   IfSilent 0 +2

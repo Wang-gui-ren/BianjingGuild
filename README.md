@@ -1,48 +1,63 @@
-# 汴京行会 · Bianjing Guild
+# Bianjing Guild · 汴京行会
 
-作者 **zixiao_yang**　·　版本 1.0　·　Windows x64　·　2–4 人同屏或局域网联机
+**A 3D strategy board game for 2–4 players** · Windows x64 · Hot seat or LAN · [中文说明](README.zh-CN.md)
 
-从柳陌田庄到虹桥市集，玩家在六个昼夜里合作供货，达标后到宣德楼前争夺三份官契。营造师出售店铺后仍能分润，行商可以买铺并亲自跑单。每笔交易都可能让几位对手同时获益。
+You sold a restaurant to your rival. Why are you still sending customers there? In *Bianjing Guild*, the builder earns a fee on every order the shop fills, even after it changes hands.
 
-## 打开工程
+Inspired by the Northern Song scroll *Along the River During the Qingming Festival*, the board follows the river from farmland and docks to the busy stalls of Rainbow Bridge. Over six days and nights, players must work together to keep the capital supplied. Fall short of the delivery quota and everyone loses. Meet it and the same partners become rivals in three sealed-bid auctions for imperial contracts.
 
-1. 在 Unity Hub 中添加仓库根目录。原工程版本为 **Unity 2022.3.50f1c1**，构建 Windows 版需对应的 Windows Build Support。
-2. 等待资源导入完成，打开 [Assets/Street.unity](Assets/Street.unity) 并点击播放。首次体验建议选「入门试局」。
-3. 局域网联机时，房主选择人数并建房，其他玩家在同一网络内输入房主的局域网 IPv4 地址。游戏使用 TCP 29862。
+## How to play
 
-## 构建 Windows 版
+- **Choose a trade.** Six of ten professions appear each game. Builders can design shops cheaply, merchants earn more from sales, and boat owners profit when others use their fleets.
+- **Plan for nightfall.** You get one action each day and one each night. Construction stops at dusk, but you can still buy a shop, fulfill an order or rest. The starting player rotates and production capacity resets between shifts.
+- **Share the proceeds.** Ship rice from a farm to a restaurant or raw silk from a mulberry grove to a silk shop. The supplier, carrier, shopkeeper, designer and courier can all earn money from the same delivery.
+- **Bid for the win.** Only winning bidders pay. Each contract brings prestige, but every three coins left in your purse are worth a point. The highest total of prestige, cash points and property levels wins.
 
-关闭正在编辑同一工程的 Unity 窗口。在仓库根目录打开 PowerShell，将第一行改为实际的编辑器路径。构建入口会重建入口场景，修改过场景时请先提交更改。
+## Run the game
+
+1. Open the repository root in Unity Hub with **Unity 2022.3.50f1c1**. Install Windows Build Support for standalone builds.
+2. Open [Assets/Street.unity](Assets/Street.unity) and press Play. The interface is in Simplified Chinese. Select **入门试局** for a two-day tutorial as the merchant.
+3. For LAN play, host a game on one computer. Other players on the same network join using the host’s local IPv4 address. The game uses TCP port 29862.
+
+## Build for Windows
+
+Close the project in Unity before running these commands in PowerShell from the repository root. Set the editor path to match your installation. The build script regenerates the entry scene, so commit any scene edits first.
 
 ```powershell
 $unity = 'C:\Program Files\Unity\Hub\Editor\2022.3.50f1c1\Editor\Unity.exe'
 $env:BIAN_BUILD = Join-Path $PWD.Path 'Build'
 $proc = Start-Process -FilePath $unity -WindowStyle Hidden -ArgumentList '-batchmode -nographics -quit -projectPath "." -executeMethod Build.Make -logFile "Build.log"' -Wait -PassThru
-if ($proc.ExitCode -ne 0) { throw '请检查根目录的 Build.log' }
+if ($proc.ExitCode -ne 0) { throw 'Check Build.log in the project root.' }
 ```
 
-运行 `Build/Play/Guild.exe` 即可开始游戏。分发时需要完整的 Play 目录。构建脚本保留早期的原型开关，若上级目录存在名为 `lite` 的文件，会生成原型版本。
+Launch `Build/Play/Guild.exe`. Keep the full `Play` directory together. A file named `lite` in the parent of the repository activates the legacy prototype build.
 
-生成安装包时，先安装 NSIS 3 并将 `makensis.exe` 加入 PATH，再用 PowerShell 7 运行 `./Tools/Windows/BuildInstaller.ps1`。中文安装程序输出在 `Tools/Windows` 下，默认未签名。
+For a Windows installer, install NSIS 3 and add `makensis.exe` to PATH. Run `./Tools/Windows/BuildInstaller.ps1` in PowerShell 7 after building the game. The unsigned Simplified Chinese installer is written to `Tools/Windows`.
 
-## 代码与资源
+## Project guide
 
-| 路径 | 内容 |
+| Path | Contents |
 | --- | --- |
-| [Guild.cs](Assets/Guild.cs) | 职业、交易、昼夜轮转、竞标和计分 |
-| [Connection.cs](Assets/Connection.cs) · [Session.cs](Assets/Session.cs) | 局域网通信、会话和本地进度 |
-| [Town.cs](Assets/Town.cs) · [Market](Assets/Market) | 街区场景和模型 |
-| [Resources](Assets/Resources) | 贴图、头像、音频、字体与着色器 |
-| [Build.cs](Assets/Editor/Build.cs) | Unity 构建入口 |
-| [Simulation.cs](Tests/Simulation.cs) | 2–4 人常规及严限模式的 600 局规则模拟 |
+| [Guild.cs](Assets/Guild.cs) | Turns, professions, transactions, bidding and scoring |
+| [Connection.cs](Assets/Connection.cs) and [Session.cs](Assets/Session.cs) | LAN sessions and local saves |
+| [Town.cs](Assets/Town.cs) and [Market](Assets/Market) | Districts, buildings and scene assets |
+| [Resources](Assets/Resources) | Textures, portraits, music, fonts and shaders |
+| [Build.cs](Assets/Editor/Build.cs) | Unity build entry point |
+| [Simulation.cs](Tests/Simulation.cs) | Automated rules simulation |
 
-在仓库根目录使用支持 C# 7 的编译器和 Mono 执行规则测试。
+## Test the rules
+
+Use a C# 7 compatible compiler and Mono from the repository root. These tests run without the Unity editor.
 
 ```powershell
 csc -nologo -out:Tests/Simulation.exe Tests/Simulation.cs Assets/Guild.cs
 mono Tests/Simulation.exe
 ```
 
-结果写入 `Tests/results.csv`。模拟用于核对规则，不代表真人试玩结果。
+The simulation runs 600 games across three player counts and two quota settings. It writes results to `Tests/results.csv`. Human playtesting is still needed to assess balance and enjoyment.
 
-字体许可见 [Fonts-OFL.txt](Assets/StreamingAssets/Fonts-OFL.txt)。部分材质取自 [Poly Haven](https://polyhaven.com/)。仓库不包含已编译游戏、录制视频或本机存档。
+## Credits
+
+**Design and development** · Qingxuan · Version 1.0
+
+Some textures come from [Poly Haven](https://polyhaven.com/). See [Fonts-OFL.txt](Assets/StreamingAssets/Fonts-OFL.txt) for font credits and license terms.

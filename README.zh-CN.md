@@ -1,0 +1,48 @@
+# 汴京行会 · Bianjing Guild
+
+作者 **Qingxuan**　·　版本 1.0　·　Windows x64　·　2–4 人同屏或局域网联机
+
+从柳陌田庄到虹桥市集，玩家在六个昼夜里合作供货，达标后到宣德楼前争夺三份官契。营造师出售店铺后仍能分润，行商可以买铺并亲自跑单。每笔交易都可能让几位对手同时获益。
+
+## 打开工程
+
+1. 在 Unity Hub 中添加仓库根目录。原工程版本为 **Unity 2022.3.50f1c1**，构建 Windows 版需对应的 Windows Build Support。
+2. 等待资源导入完成，打开 [Assets/Street.unity](Assets/Street.unity) 并点击播放。首次体验建议选「入门试局」。
+3. 局域网联机时，房主选择人数并建房，其他玩家在同一网络内输入房主的局域网 IPv4 地址。游戏使用 TCP 29862。
+
+## 构建 Windows 版
+
+关闭正在编辑同一工程的 Unity 窗口。在仓库根目录打开 PowerShell，将第一行改为实际的编辑器路径。构建入口会重建入口场景，修改过场景时请先提交更改。
+
+```powershell
+$unity = 'C:\Program Files\Unity\Hub\Editor\2022.3.50f1c1\Editor\Unity.exe'
+$env:BIAN_BUILD = Join-Path $PWD.Path 'Build'
+$proc = Start-Process -FilePath $unity -WindowStyle Hidden -ArgumentList '-batchmode -nographics -quit -projectPath "." -executeMethod Build.Make -logFile "Build.log"' -Wait -PassThru
+if ($proc.ExitCode -ne 0) { throw '请检查根目录的 Build.log' }
+```
+
+运行 `Build/Play/Guild.exe` 即可开始游戏。分发时需要完整的 Play 目录。构建脚本保留早期的原型开关，若上级目录存在名为 `lite` 的文件，会生成原型版本。
+
+生成安装包时，先安装 NSIS 3 并将 `makensis.exe` 加入 PATH，再用 PowerShell 7 运行 `./Tools/Windows/BuildInstaller.ps1`。中文安装程序输出在 `Tools/Windows` 下，默认未签名。
+
+## 代码与资源
+
+| 路径 | 内容 |
+| --- | --- |
+| [Guild.cs](Assets/Guild.cs) | 职业、交易、昼夜轮转、竞标和计分 |
+| [Connection.cs](Assets/Connection.cs) · [Session.cs](Assets/Session.cs) | 局域网通信、会话和本地进度 |
+| [Town.cs](Assets/Town.cs) · [Market](Assets/Market) | 街区场景和模型 |
+| [Resources](Assets/Resources) | 贴图、头像、音频、字体与着色器 |
+| [Build.cs](Assets/Editor/Build.cs) | Unity 构建入口 |
+| [Simulation.cs](Tests/Simulation.cs) | 2–4 人常规及严限模式的 600 局规则模拟 |
+
+在仓库根目录使用支持 C# 7 的编译器和 Mono 执行规则测试。
+
+```powershell
+csc -nologo -out:Tests/Simulation.exe Tests/Simulation.cs Assets/Guild.cs
+mono Tests/Simulation.exe
+```
+
+结果写入 `Tests/results.csv`。模拟用于核对规则，不代表真人试玩结果。
+
+字体许可见 [Fonts-OFL.txt](Assets/StreamingAssets/Fonts-OFL.txt)。部分材质取自 [Poly Haven](https://polyhaven.com/)。仓库不包含已编译游戏、录制视频或本机存档。
