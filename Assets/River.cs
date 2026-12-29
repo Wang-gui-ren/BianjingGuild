@@ -45,7 +45,7 @@ public partial class River:MonoBehaviour {
  for(int i=0;i<4;i++)pawn[i]=town.Pawn(i,new[]{0x247965,0xbb3722,0x324e89,0xc48b36}[i]);
  boat=town.Ferry();cart=town.Car();Preview();ready=true;TestStart();SetupFX();SoundStart();SetTable();}
  public static string[] district={"柳陌田庄","汴河津埠","虹桥市集","城中百肆","宣德楼前"};
- int zone=2,selected=12,good,price=6,road,field=-1,port=-1,job=4,quota=4,bid,aiSeat=-1,hover=-1;
+ int zone=2,selected=12,good,price=6,road,field=-1,port=-1,job=4,bid,aiSeat=-1,hover=-1;
  bool veil,summary,gateScreen;int[] secret={-1,-1,-1,-1};float autoAt;
  int[] memo=Enumerable.Repeat(-1,24).ToArray();
  GameObject boat,cart;
@@ -56,14 +56,14 @@ public partial class River:MonoBehaviour {
  state=new Guild(4,241);
  for(int i=0;i<24;i++){state.height[i]=(i*7+1)%3+1;state.owner[i]=i%4;state.kind[i]=i%2;}
  state.role=new[]{0,1,2,3};state.phase=1;Sync();mode=0;SetNight(false);}
- bool lesson;
+ bool strictTarget,lesson;
  void Lesson(){
  int saved=num;num=4;aiSeat=1;NewGame(241);num=saved;lesson=true;
  state.rounds=4;state.quota=1;state.pool=new[]{0,1,2,3,4,5};
  for(int k=0;k<4;k++)Run(new[]{0,k,0,0,0});
  Zone(2);Select(14);Run(new[]{1,14,0,6,0});}
  void NewGame(int seed=0){ClearMeet();lesson=false;
- state=new Guild(num,seed==0?UnityEngine.Random.Range(1,9999999):seed);state.quota=quota;
+ state=new Guild(num,seed==0?UnityEngine.Random.Range(1,9999999):seed,strictTarget);
  for(int i=0;i<4;i++)secret[i]=-1;
  mode=1;worldMap=false;hand=0;veil=guide=confirm=summary=walk=false;bid=0;autoAt=Time.unscaledTime+.75f;SetNight(false);Sync();Broadcast();}
  void SetNight(bool value){if(nightMode!=value){nightMode=value;dirty=true;}}

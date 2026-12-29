@@ -24,7 +24,7 @@ public partial class River {
  Rule(x,y+237,356);Label(x,y+252,"对局席位",16,tea);
  for(int i=0;i<3;i++)if(Btn(x+115+i*83,y+249,75,39,(i+2)+" 人",num==i+2))num=i+2;
  Label(x,y+306,"全城交货",16,tea);
- for(int i=0;i<2;i++)if(Btn(x+115+i*124,y+305,115,39,(i==0?"常规 ":"严限 ")+(num*(4+i))+"单",quota==4+i))quota=4+i;
+ for(int i=0;i<2;i++)if(Btn(x+115+i*124,y+305,115,39,(i==0?"常规 ":"严限 ")+Guild.Target(num,i==1)+"单",strictTarget==(i==1)))strictTarget=i==1;
  if(Btn(x,y+377,356,54,"独自入京    /    与电脑对局",true)){aiSeat=0;NewGame();}
  if(Btn(x,y+443,171,50,"同屏轮流")){aiSeat=-1;NewGame();}
  if(Btn(x+183,y+443,173,50,"局域网联机"))mode=2;
@@ -122,6 +122,8 @@ public partial class River {
  void Help(float w,float h){
  float x=w/2-440,y=h/2-317;Panel(x,y,880,634);
  Label(x+37,y+32,"六日开市  /  怎么玩",31,tea,true);
+ int goal=mode==1?state.Goal:Guild.Target(num,strictTarget);
+ Label(x+556,y+41,"本局全城交货目标  "+goal+" 单",19,tea,true);
  string[] lines={
  "每时段每人一手，轮换先手。全图选区 → 点地块 → 选手牌 → 确认。M 回全图。",
  "每人开局一本。白天花 6 贯升二本，解锁三阶，花 10 贯升三本。跑单额外赚 1 或 2 贯。",
@@ -129,7 +131,7 @@ public partial class River {
  "每笔生意要选同类货源、船行与店铺，各用一份余量。余量每次昼夜交替补满。",
  "田主、船主、店主、设计人和跑单人分别赚 2、2、3、1、2 贯。一人可以兼得。",
  "夜市停工，跑单多赚 1 贯，旺货再加 2。兴市给对应区域的田主、船主或店主加 1。",
- "邻区步行，远行先用车票再付 2 贯，郊野和虹桥之间可搭客舟。夜过城门要路引。",
+ "邻区步行，远行用车票，无票付 2 贯，郊野和虹桥之间可搭客舟。夜过城门要路引。",
  "歇脚得 3 贯、一车票、一路引。末夜未达标全员输，达标开三次暗标，仅赢家付钱。",
  "家产分 = 声望 + 每满 3 贯记 1 分 + 自有产业总阶数。最高者获胜，同分共享。",
  "点头像定位同伴，点「招呼」发短句。右键旋转，空格换侧，Tab 入街。F1 隐藏界面，F2 画质。"};

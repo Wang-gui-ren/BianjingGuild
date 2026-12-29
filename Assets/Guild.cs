@@ -13,7 +13,8 @@ using System.Collections.Generic;
  public string[] ledger=new string[8];
  public int route,travel,moveTo=-1;
  static int[] Init(int n,int x){return Enumerable.Repeat(x,n).ToArray();}
- public Guild(int n,int random){
+ public Guild(int n,int random,bool strict=false){
+ quota=Target(n,strict);
  count=n;seed=random;var r=new Random(seed);pool=Enumerable.Range(0,10).OrderBy(x=>r.Next()).Take(6).ToArray();
  demand=Enumerable.Range(0,12).Select(i=>r.Next(2)).ToArray();festival=Enumerable.Range(0,12).Select(i=>r.Next(4)).ToArray();
  foreach(int i in new[]{0,1,6,12,19}){owner[i]=-2;height[i]=1;kind[i]=i%2;}
@@ -21,7 +22,17 @@ using System.Collections.Generic;
  public int Active=>phase==0?seq:phase==1?(turn%count+turn/count)%count:phase==2?(seq-count-count*rounds)%count:0;
  public int Round=>Math.Min(rounds-1,turn/count);
  public bool Night=>phase==1&&Round%2==1;
- public int quota=4; public int Goal=>count*quota;
+ // Freeze the table-wide target so saved games and LAN peers share the same goal.
+ public int quota;
+ public static int Target(int seats,bool strict){
+ switch(seats){
+ case 2:return strict?16:12;
+ case 3:return strict?20:18;
+ case 4:return strict?24:22;
+ default:throw new ArgumentOutOfRangeException(nameof(seats));
+ }}
+ // Saves created before the quota rebalance stored a per-seat multiplier.
+ public int Goal=>quota==1||quota==4||quota==5?count*quota:quota;
  public int Prestige(int p){int total=0;for(int i=0;i<24;i++)if(owner[i]==p)total+=height[i];return total;}
  public int Score(int p)=>merit[p]+money[p]/3+Prestige(p);
  public string Title(int p)=>p==-2?"官营":p<0?"待售":role[p]<0?("席位 "+(p+1)):Roles[role[p]];

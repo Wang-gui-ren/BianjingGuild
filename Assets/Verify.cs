@@ -31,7 +31,7 @@ public partial class River{
  yield return new WaitForSecondsRealtime(.33f);yield return new WaitForEndOfFrame();
  var pic=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(where,key+".png"),pic.EncodeToPNG());Destroy(pic);}
  Application.Quit();}
- void TestStart(){if(Arg("-liveproof")!=""){StartCoroutine(InspectHUD());return;}testRole=Arg("-checkroom");if(!string.IsNullOrEmpty(testRole)){num=Arg("-seats")=="4"?4:Arg("-seats")=="3"?3:2;StartNet(testRole=="host");} output=Arg("-proof");movie=Arg("-film")!="";if(movie)output=Arg("-film");
+ void TestStart(){if(Arg("-liveproof")!=""){StartCoroutine(InspectHUD());return;}testRole=Arg("-checkroom");if(!string.IsNullOrEmpty(testRole)){strictTarget=Arg("-difficulty")=="strict";num=Arg("-seats")=="4"?4:Arg("-seats")=="3"?3:2;StartNet(testRole=="host");} output=Arg("-proof");movie=Arg("-film")!="";if(movie)output=Arg("-film");
  if(output!=""){recordTarget=new RenderTexture(Screen.width,Screen.height,24);recordTarget.Create();cam.targetTexture=recordTarget;
  reader=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);StartCoroutine(movie?Film():Proof());}}
  bool greeted;string testRole="";float quit;void TestTick(){
@@ -79,7 +79,7 @@ public partial class River{
  yield return new WaitForSecondsRealtime(1);yield return Shot("order");Act(4,14,2,7);summary=true;yield return Shot("book");summary=false;
  while(state.turn<8)Run(state.Bot());until=0;OpenCard(7);yield return new WaitForSecondsRealtime(1);yield return Shot("hq");
  if(!Run(new[]{7,0,0,0,0}))Debug.LogError("UPGRADE FAILED");Debug.Log("HQRANK "+state.rank[2]);
- Fast();yield return new WaitForSecondsRealtime(1);yield return Shot("bid");Finish();yield return Shot("end");Debug.Log("PROOF "+state.trades+" "+state.auction);
+ Fast();bid=12;yield return new WaitForSecondsRealtime(1);yield return Shot("bid");if(state.phase==2)Act(6,12);Finish();yield return Shot("end");Debug.Log("PROOF "+state.trades+" "+state.auction);
  Preview();mode=1;Zone(3);yield return new WaitForSecondsRealtime(1);yield return Shot("city");showUI=false;
  Street();yield return Shot("inside");eye=P(16,2.6f,0);ax=76;ay=-9;yield return Shot("gate");Zone(0);Street();yield return Shot("village");
  Zone(2);Street();eye=P(-9,2,Town.Road(-9));yield return Shot("street");

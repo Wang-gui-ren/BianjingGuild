@@ -70,7 +70,7 @@ public partial class River{
  void Lobby(float w,float h){
  float x=w/2-295,y=h/2-205;Panel(x,y,590,410);Txt(new Rect(x+32,y+15,536,74),"汴京行会   /   同城联机",30,tea,false,true);
  if(link==null){
- Txt(new Rect(x+32,y+96,520,34),"主菜单已选 "+num+" 人，全城目标 "+num*quota+" 单。人数到齐自动开局。",17,charcoal);
+ Txt(new Rect(x+32,y+96,520,34),"主菜单已选 "+num+" 人，全城目标 "+Guild.Target(num,strictTarget)+" 单。人数到齐自动开局。",17,charcoal);
  if(Btn(x+32,y+146,526,48,"创建房间",true))StartNet(true);
  Txt(new Rect(x+32,y+214,522,36),"或输入房主的局域网 IPv4 地址",16,slate);
  GUIStyle input=new GUIStyle(GUI.skin.textField){font=font,fontSize=20,alignment=TextAnchor.MiddleLeft};

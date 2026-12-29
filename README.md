@@ -12,6 +12,16 @@ Inspired by the Northern Song scroll *Along the River During the Qingming Festiv
 
 The 16-page guide covers the six-day game. Use the linked contents on page 2, follow the four-player delivery on page 10, or keep page 16 open for actions and costs. To print the booklet, use four A4 sheets in landscape, double-sided, flip on the short edge, then fold the stack in half. The pages are already arranged for folding.
 
+### Citywide delivery targets
+
+| Seats | Standard | Strict | Total actions |
+| --- | ---: | ---: | ---: |
+| 2 | 12 | 16 | 24 |
+| 3 | 18 | 20 | 36 |
+| 4 | 22 | 24 | 48 |
+
+Everyone contributes to the same target. Finish all six days even if the city meets its target early. Use the same build on every LAN client. When you resume a saved game, its original target stays in effect.
+
 ## How to play
 
 - **Choose a trade.** Six of ten professions appear each game. Builders can design shops cheaply, merchants earn more from sales, and boat owners profit when others use their fleets.
@@ -61,6 +71,8 @@ mono Tests/Simulation.exe
 ```
 
 The simulation runs 600 games across three player counts and two quota settings. It writes results to `Tests/results.csv`. Human playtesting is still needed to assess balance and enjoyment.
+
+Run `mono Tests/Simulation.exe 101 1000` to reproduce the balance check using seeds 101–1100. The six configurations each ran 1,000 games. At 2, 3 and 4 seats respectively, the bots reached the auctions in 73.0%, 71.8% and 69.7% of standard games, and 55.0%, 53.9% and 53.6% of strict games. These rates measure the built-in strategy only.
 
 ## Credits
 
