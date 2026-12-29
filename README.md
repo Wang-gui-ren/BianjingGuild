@@ -6,6 +6,12 @@ You sold a restaurant to your rival. Why are you still sending customers there? 
 
 Inspired by the Northern Song scroll *Along the River During the Qingming Festival*, the board follows the river from farmland and docks to the busy stalls of Rainbow Bridge. Over six days and nights, players must work together to keep the capital supplied. Fall short of the delivery quota and everyone loses. Meet it and the same partners become rivals in three sealed-bid auctions for imperial contracts.
 
+## Player guides
+
+[Illustrated rulebook in Simplified Chinese (PDF)](docs/rulebook-zh-CN.pdf) · [Print booklet (PDF)](docs/booklet-zh-CN.pdf)
+
+The 16-page guide covers the six-day game. Use the linked contents on page 2, follow the four-player delivery on page 10, or keep page 16 open for actions and costs. To print the booklet, use four A4 sheets in landscape, double-sided, flip on the short edge, then fold the stack in half. The pages are already arranged for folding.
+
 ## How to play
 
 - **Choose a trade.** Six of ten professions appear each game. Builders can design shops cheaply, merchants earn more from sales, and boat owners profit when others use their fleets.
@@ -16,7 +22,7 @@ Inspired by the Northern Song scroll *Along the River During the Qingming Festiv
 ## Run the game
 
 1. Open the repository root in Unity Hub with **Unity 2022.3.50f1c1**. Install Windows Build Support for standalone builds.
-2. Open [Assets/Street.unity](Assets/Street.unity) and press Play. The interface is in Simplified Chinese. Select **入门试局** for a two-day tutorial as the merchant.
+2. Open [Assets/Street.unity](Assets/Street.unity) and press Play. The interface is in Simplified Chinese. Choose 2–4 seats and a quota, then play against the computer, share a screen or host a LAN game.
 3. For LAN play, host a game on one computer. Other players on the same network join using the host’s local IPv4 address. The game uses TCP port 29862.
 
 ## Build for Windows
